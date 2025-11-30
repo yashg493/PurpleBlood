@@ -1,4 +1,3 @@
-//ReusablePopup
 package com.example.purpleblood.ui.popup.core
 
 
@@ -17,6 +16,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -34,7 +34,7 @@ fun <T : PopupItem> ReusablePopup(
        .fillMaxWidth()
        .fillMaxHeight()
    ) {
-            Column(Modifier.fillMaxWidth().fillMaxHeight(0.9f)) {
+            Column(Modifier.fillMaxWidth().fillMaxHeight(0.9f).background(color = Color.White)) {
                 TopAppBar(
                     title = { Text(state.title) },
                     actions = {

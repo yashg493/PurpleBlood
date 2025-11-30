@@ -1,9 +1,7 @@
-//Contracts
 package com.example.purpleblood.ui.popup.core
 
 import androidx.compose.runtime.Immutable
 
-// Domain contract every popup item must implement
 interface PopupItem {
     val id: String
     val title: String
@@ -24,7 +22,6 @@ data class PopupGroupItem(
 
 enum class PopupViewType { LIST, GRID }
 
-// Full UI state for the popup (unidirectional data flow)
 data class PopupUiState<T : PopupItem>(
     val isOpen: Boolean = false,
     val title: String = "",
@@ -40,7 +37,6 @@ data class PopupUiState<T : PopupItem>(
     val isAddEnabled: Boolean get() = selectedCount > 0
 }
 
-// Intents emitted from UI to ViewModel
 sealed interface PopupIntent {
     data object Dismiss : PopupIntent
     data class ToggleView(val type: PopupViewType) : PopupIntent
@@ -49,7 +45,6 @@ sealed interface PopupIntent {
     data object ClickAdd : PopupIntent
 }
 
-// One-off effects emitted by ViewModel back to UI
 sealed interface PopupEffect {
     data object Close : PopupEffect
     data class AddCompleted(val count: Int) : PopupEffect

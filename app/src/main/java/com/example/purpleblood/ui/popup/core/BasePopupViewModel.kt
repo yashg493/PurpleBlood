@@ -1,4 +1,3 @@
-//BasePopupViewModel
 package com.example.purpleblood.ui.popup.core
 
 import androidx.lifecycle.ViewModel
@@ -65,7 +64,7 @@ abstract class BasePopupViewModel<T : PopupItem> : ViewModel() {
         _state.value = _state.value.copy(groups = groups)
     }
 
-    protected fun close() {
+    fun close() {
         viewModelScope.launch { _effects.send(PopupEffect.Close) }
         _state.value = _state.value.copy(isOpen = false)
     }
